@@ -55,11 +55,13 @@ class AdanosDataProvider(DataProvider):
 
     Examples
     --------
-    >>> from datetime import datetime
+    >>> from datetime import datetime, timedelta, timezone
     >>> from qf_lib.data_providers.adanos import AdanosDataProvider, AdanosTicker
     >>> provider = AdanosDataProvider(source="reddit")
+    >>> end_date = datetime.now(timezone.utc) - timedelta(days=1)
+    >>> start_date = end_date - timedelta(days=2)
     >>> sentiment = provider.get_history(AdanosTicker("TSLA"), "sentiment_score",
-    ...                                  datetime(2026, 5, 1), datetime(2026, 5, 7))
+    ...                                  start_date, end_date)
 
     Notes
     -----
